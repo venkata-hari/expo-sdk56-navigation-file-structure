@@ -68,10 +68,12 @@ export default function Index() {
    <ScrollView horizontal showsHorizontalScrollIndicator={false}>
    <Card>
    <Card.Actions>
-   {tabs.map(tab=>(<Chip 
+   {tabs.map(tab=>(
+    <Chip 
    style={{backgroundColor:numColumns===tab.id?'orange':'blue'}} 
    textStyle={{color:'white',fontWeight:'800'}} 
-   key={tab.id} onPress={()=>setNumColumns(tab.id)}>{tab.text}</Chip>))}
+   key={tab.id} onPress={()=>setNumColumns(tab.id)}>{tab.text}</Chip>
+   ))}
      </Card.Actions>
      </Card>
   </ScrollView>
