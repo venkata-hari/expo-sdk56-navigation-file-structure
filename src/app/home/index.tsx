@@ -3,6 +3,7 @@ import React, { useEffect } from 'react'
 import { View, Text, FlatList,StyleSheet, useWindowDimensions, ScrollView } from 'react-native'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 import { Card, Chip } from 'react-native-paper';
+import { router } from 'expo-router';
 const styles = StyleSheet.create({
   button: {
     backgroundColor: 'white',
@@ -62,7 +63,6 @@ export default function Index() {
   ]
   
   return (
-  <SafeAreaProvider>
    <SafeAreaView style={{flex:1,backgroundColor:'orange',padding:5}}>
     <View style={{flex:0.08}}> 
    <ScrollView horizontal showsHorizontalScrollIndicator={false}>
@@ -85,9 +85,9 @@ export default function Index() {
     keyExtractor={(item) => item.id.toString()}
   ListHeaderComponent={()=><View><Text style={{color:'white',fontSize:14,fontWeight:"800",textTransform:'capitalize',textAlign:'center'}}>{numColumns+" rows"}</Text></View>}
   renderItem={({item}) => (
-    <Card  style={{flex:1,backgroundColor:'blue',height:60,justifyContent:'center',alignItems:'center',margin:5}}>
+    <Card  onPress={()=>router.push('/home/details')} style={{flex:1,backgroundColor:'blue',height:60,justifyContent:'center',alignItems:'center',margin:5}}>
       <Card.Actions>
-        <Text style={styles.text}>{item.text}</Text>
+        <Text style={styles.text}>{item.text+";;"}</Text>
       </Card.Actions>
     </Card>
   )}
@@ -96,6 +96,6 @@ export default function Index() {
 />
 
    </SafeAreaView>
-  </SafeAreaProvider>
+
   )
 }
